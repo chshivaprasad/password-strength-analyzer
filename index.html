@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Advanced Password Strength Checker with Security Recommendations">
+    <title>Password Security Analyzer Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-shield-alt"></i> Password Security Analyzer Pro</h1>
+            <p>Advanced password strength analysis with security recommendations</p>
+        </header>
+
+        <main class="main-content">
+            <div class="password-section">
+                <div class="input-group">
+                    <label for="password-input">Enter Password:</label>
+                    <div class="password-input-container">
+                        <input 
+                            type="password" 
+                            id="password-input" 
+                            placeholder="Type your password here..."
+                            autocomplete="new-password"
+                            aria-describedby="password-strength password-suggestions"
+                        >
+                        <button type="button" id="toggle-password" aria-label="Toggle password visibility">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="password-requirements">
+                    <h3>Password Requirements:</h3>
+                    <ul id="requirements-list">
+                        <li data-requirement="length"><i class="fas fa-times"></i> At least 8 characters</li>
+                        <li data-requirement="uppercase"><i class="fas fa-times"></i> One uppercase letter</li>
+                        <li data-requirement="lowercase"><i class="fas fa-times"></i> One lowercase letter</li>
+                        <li data-requirement="number"><i class="fas fa-times"></i> One number</li>
+                        <li data-requirement="special"><i class="fas fa-times"></i> One special character</li>
+                        <li data-requirement="no-common"><i class="fas fa-times"></i> Not a common password</li>
+                        <li data-requirement="no-pattern"><i class="fas fa-times"></i> No keyboard patterns</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="strength-section">
+                <h3>Password Strength:</h3>
+                <div class="strength-meter">
+                    <div class="strength-bar">
+                        <div id="strength-fill" class="strength-fill"></div>
+                    </div>
+                    <div class="strength-label" id="strength-label">Very Weak</div>
+                </div>
+                <div class="strength-score">
+                    <span>Score: </span>
+                    <span id="strength-score">0</span>
+                    <span>/100</span>
+                </div>
+            </div>
+
+            <div class="analysis-section">
+                <h3>Security Analysis:</h3>
+                <div class="analysis-grid">
+                    <div class="analysis-card" id="crack-time">
+                        <h4><i class="fas fa-clock"></i> Crack Time</h4>
+                        <p id="crack-time-value">Instant</p>
+                    </div>
+                    <div class="analysis-card" id="entropy">
+                        <h4><i class="fas fa-random"></i> Entropy</h4>
+                        <p id="entropy-value">0 bits</p>
+                    </div>
+                    <div class="analysis-card" id="commonality">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Commonality</h4>
+                        <p id="commonality-value">Unknown</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="suggestions-section">
+                <h3>Security Recommendations:</h3>
+                <div id="suggestions-list" class="suggestions-list">
+                    <p class="no-suggestions">Enter a password to see recommendations</p>
+                </div>
+            </div>
+
+            <div class="generate-section">
+                <h3>Generate Secure Password:</h3>
+                <div class="generator-controls">
+                    <label>
+                        <input type="checkbox" id="include-uppercase" checked> Uppercase Letters
+                    </label>
+                    <label>
+                        <input type="checkbox" id="include-lowercase" checked> Lowercase Letters
+                    </label>
+                    <label>
+                        <input type="checkbox" id="include-numbers" checked> Numbers
+                    </label>
+                    <label>
+                        <input type="checkbox" id="include-symbols" checked> Symbols
+                    </label>
+                    <label>
+                        <input type="checkbox" id="exclude-similar"> Exclude Similar Characters
+                    </label>
+                </div>
+                <div class="length-control">
+                    <label for="password-length">Length: <span id="length-value">16</span></label>
+                    <input type="range" id="password-length" min="8" max="64" value="16">
+                </div>
+                <button type="button" id="generate-password" class="generate-btn">
+                    <i class="fas fa-magic"></i> Generate Password
+                </button>
+                <div class="generated-password" id="generated-password"></div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Password Security Analyzer Pro. Built with security best practices.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
